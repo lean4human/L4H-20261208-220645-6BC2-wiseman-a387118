@@ -24,6 +24,30 @@
           "value": "这个恒等式把互异代表元系的计数化为仅依赖部件大小及排序的计数。判据逐一比较升序排列后的部件与其位置。"
         }
       },
+      "review": {
+        "boundary_cases": "The source offset includes 0. At n = 0 both negative counts vanish because the empty partition admits the empty selection and satisfies the diagonal inequality.",
+        "correspondence": {
+          "conclusion": "The number of partitions without distinct representatives equals the number of weakly increasing partitions with a part below its one-based index.",
+          "correspondence": "The frozen English and Chinese statements give the same domain, sorting conventions and two negative predicates. The formal domain is Nat.Partition n. The two filters count each multiset once.",
+          "definitions": "An initial interval is the set of positive integers up to its part. A system chooses one member per occurrence, with distinct choices. An increasing partition is superdiagonal if its jth part is at least j.",
+          "hypotheses": "n is any nonnegative integer and every partition has positive integer parts totaling n.",
+          "reviewer": "site-review-2lb8YJGI2HZECVrm4-muUxldHzotAbz7f-uTT1zT2gQ",
+          "scope": "A238873 is the positive-count equivalent by taking complements within the same finite partition set. A388711 and A388712 count within a fixed number of parts. A388713 counts within a fixed largest part. A387112 is stated for prime-index multisets. A388724 uses a strict inequality and concerns column sums.",
+          "source_statement": "OEIS A387118 revision 18, %N and the last %C comment, attributed to Gus Wiseman on 4 October 2025. Revision 11 records the original insertion."
+        },
+        "dependencies": "The target imports Mathlib.Combinatorics.Enumerative.Partition.Basic. The proof directly uses WisemanA387118.result at the fixed TrureTuring commit. Both that result and the adapter depend only on propext, Classical.choice and Quot.sound.",
+        "domains": "n in ℕ, partitions as positive natural multisets totaling n, part occurrences indexed by the corresponding finite list and representatives in ℕ constrained to positive initial intervals.",
+        "evidence": {
+          "audit_sha256": "67d6c33374ef4a579d824baa344b803937699e0ddbd4295b307e50b556b1e002",
+          "owner_pull_request": 1,
+          "proposal_sha256": "3e388a5e090b8ce023df031d5120cb825908d83f099ab37996bbfcdfc1ceef99"
+        },
+        "nonvacuity": "The starting partition universe is finite and inhabited for every n. At n = 2 the partition (1,1) is counted on both sides.",
+        "preparer": "site-publication-7c8d2b80386ce5096f3cd6b6caf6d5005f0c14fd",
+        "reviewer": "site-review-2lb8YJGI2HZECVrm4-muUxldHzotAbz7f-uTT1zT2gQ",
+        "source_sha256": "1ca8b33f26ea3ec79d09f58cefe3ed594fe8184f8038d1223c7179e4bb2ec3da",
+        "target_digest": "2fc8c9843b834b76cc880d83d6fd0559a27006d4fcb55426c3af91ce9ea03c85"
+      },
       "source": {
         "authors": [
           "Gus Wiseman"
@@ -34,7 +58,7 @@
         "revision": "7c8d2b80386ce5096f3cd6b6caf6d5005f0c14fd",
         "sha256": "1ca8b33f26ea3ec79d09f58cefe3ed594fe8184f8038d1223c7179e4bb2ec3da"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "2fc8c9843b834b76cc880d83d6fd0559a27006d4fcb55426c3af91ce9ea03c85"
     }
   }
