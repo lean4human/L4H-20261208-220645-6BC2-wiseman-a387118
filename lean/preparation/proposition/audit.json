@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The empty partition belongs to Nat.Partition 0.",
+      "clause": "partition-domain",
+      "conclusion": "Finset.univ gives one representative of every integer partition before filtering.",
+      "definitions": "Nat.Partition n is a multiset of positive natural parts whose sum is n. Multiplicities retain repeated parts.",
+      "dependencies": "Mathlib.Combinatorics.Enumerative.Partition.Basic supplies the type and the finite enumeration.",
+      "hypotheses": "The sum condition and positivity are built into the type. There is no bound on n.",
+      "nonvacuity": "For each n the partition consisting of n copies of 1 is available. At n = 0 this is the empty partition.",
+      "quantifiers": "For each n in ℕ, both filters range over all partitions of n.",
+      "scope_and_credit": "OEIS A387118 revision 18, %N and %O. A388712 and A388713 refine the partition domain by different statistics.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty lists admit the empty function and contribute zero to this count.",
+      "clause": "without-distinct-representatives",
+      "conclusion": "The first count filters by the negation of the existence of a representative system.",
+      "definitions": "Function.Injective gives distinct representatives, even for equal parts. The two inequalities encode the interval from 1 to its part.",
+      "dependencies": "Fin indexes list occurrences. Multiset.sort preserves their multiplicities.",
+      "hypotheses": "The list comes from sorting all parts of a partition in the usual decreasing order.",
+      "nonvacuity": "The partition (1,1) of 2 fails the existence test, while (2) satisfies it.",
+      "quantifiers": "f is indexed by every part occurrence in the weakly decreasing list, and both inequalities hold at every occurrence.",
+      "scope_and_credit": "OEIS A387118 revision 18, %N and first two %C comments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty list satisfies the universal condition. Equality with the index is permitted.",
+      "clause": "non-superdiagonal",
+      "conclusion": "The second count is exactly the cardinality of the filter that fails superdiagonality.",
+      "definitions": "Adding one to the zero-based Fin index recovers the one-based bound. Reversal is the weakly increasing sort, including all repeated parts.",
+      "dependencies": "The order and list index are in Mathlib. Classical decidability is used to filter a finite set.",
+      "hypotheses": "The same multiset partition universe is used, sorted ascending for the comparison count.",
+      "nonvacuity": "The increasing partition (1,1) fails at position 2 and (2) satisfies the condition at position 1.",
+      "quantifiers": "The weak inequality is required at each position and its negation says there is a failing position.",
+      "scope_and_credit": "OEIS A387118 revision 18, last %C comment. The weak one-based inequality is explicit in A388712 revision 5, %C.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero both counts are zero. This agrees with the source sequence and with independently checked Lean boundary lemmas.",
+      "clause": "total-count-equality",
+      "conclusion": "The Lean proposition asks for the equality of exactly the two counts identified by the OEIS conjecture.",
+      "definitions": "Both sides are cardinalities of filters on Finset.univ over Nat.Partition n.",
+      "dependencies": "In the pinned proof, sorting preserves the existence of representatives. The ascending-list pigeonhole criterion then makes the two negative filters identical. The frozen target and complete proof compiled under Lean 4.35.0.",
+      "hypotheses": "The two filters use the respective negative predicates in the preceding clauses.",
+      "nonvacuity": "The partition of 2 with two unit parts gives an actual counted object on each side.",
+      "quantifiers": "The equality holds for every natural n, including zero, and totals over all part numbers and largest parts.",
+      "scope_and_credit": "Gus Wiseman added the conjecture on 4 October 2025 in A387118 revision 11. Clément Garrot's A387112 revision 17 gives the written proof and explicitly applies it to A387118. TrureTuring 6daa4c1eb7e4b9bf2fc02d74c90caca6805d2a29 supplies WisemanA387118.result in Lean.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "3e388a5e090b8ce023df031d5120cb825908d83f099ab37996bbfcdfc1ceef99",
+  "repository": "lean4human/L4H-20261208-220645-6BC2-wiseman-a387118",
+  "reviewer_operation": "site-review-2lb8YJGI2HZECVrm4-muUxldHzotAbz7f-uTT1zT2gQ",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "A387118 revision 18 names the first count in %N, defines initial intervals and distinct choices in %C, and states the second count in its only conjectural comment. Its revision 11 diff attributes the addition to Gus Wiseman on 4 October 2025. A388712 revision 5 defines the one-based weak diagonal bound. The frozen manuscript, bilingual publication fields, and formal Target.lean preserve all natural n and each occurrence of a positive part, with the whole finite partition set used on both sides. On the first side a failure is the absence of an injective positive bounded selection. On the second side a failure is an increasing part below its one-based index. The empty partition is excluded by both negative predicates. A238873 has the same total identity in positive form by complementing each filter. Garrot in A387112 revision 17 sorts the intervals, selects position i when it fits, and uses pigeonhole on the first i intervals when it does not. The proof explicitly covers A387118. The Lean theorem WisemanA387118.result uses the same pointwise equivalence under negation and filter congruence. Its type is definitionally equal to wishpool_target_prop and the solution was independently compiled from the exact frozen file and pinned upstream sources.",
+  "source_digest": "1ca8b33f26ea3ec79d09f58cefe3ed594fe8184f8038d1223c7179e4bb2ec3da",
+  "target_id": "proposition"
+}

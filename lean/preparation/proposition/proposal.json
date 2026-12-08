@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "A partition consists of positive integer parts with sum $n$.",
+      "id": "partition-domain",
+      "lean_fragment": "Finset (Nat.Partition n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise distinct positive integers $z_1,\\ldots,z_k$ with $z_i\\le y_i$ for each $i$",
+      "id": "without-distinct-representatives",
+      "lean_fragment": "Function.Injective f ∧ ∀ i, 1 ≤ f i ∧ f i ≤ parts.get i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is non-superdiagonal if $x_i<i$ for some $i\\in\\{1,\\ldots,k\\}$.",
+      "id": "non-superdiagonal",
+      "lean_fragment": "∀ i : Fin parts.length, (i : ℕ) + 1 ≤ parts.get i",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Gus Wiseman conjectured that $a(n)=b(n)$ for every $n\\ge 0$.",
+      "id": "total-count-equality",
+      "lean_fragment": "∀ n : ℕ, WisemanA387118.withoutChoosableInitial n = WisemanA387118.nonSuperdiagonal n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7c8d2b80386ce5096f3cd6b6caf6d5005f0c14fd",
+  "reading": {
+    "en": {
+      "contribution": "The conjecture identifies the total count of partitions with no distinct representatives for their initial intervals with the total count of non-superdiagonal reversed partitions, for every n.",
+      "credit": "Gus Wiseman proposed the A387118 statement on 4 October 2025, revision 11. Clément Garrot gave the written proof explicitly covering A387118 in A387112 on 31 August 2026, revision 17. The fixed TrureTuring declaration supplies the full formal proof.",
+      "motivation": "Because the intervals are nested after ordering the parts, existence of distinct representatives has a criterion comparing each increasingly sorted part with its position.",
+      "statement": "For each $n\\ge 0$, let $a(n)$ be the number of partitions of $n$ whose initial intervals admit no system of distinct representatives. Let $b(n)$ be the number of non-superdiagonal reversed partitions of $n$. Gus Wiseman conjectured that $a(n)=b(n)$ for every $n\\ge 0$.",
+      "title": "Wiseman’s partition-count conjecture in OEIS A387118"
+    },
+    "zh": {
+      "contribution": "猜想断言，对每个非负整数，初始区间族不存在互异代表元系的分拆总数等于非超对角反序分拆的总数。",
+      "credit": "Gus Wiseman 于 2025 年 10 月 4 日在 A387118 第 11 版提出该猜想。Clément Garrot 于 2026 年 8 月 31 日在 A387112 第 17 版给出书面证明，并明确应用于 A387118。固定 TrureTuring 声明给出完整 Lean 证明。",
+      "motivation": "按部件升序排列后，初始区间逐个嵌套。初始区间族能否选出互异代表元可由部件与其位置的比较判定。",
+      "statement": "对每个 $n\\ge 0$，令 $a(n)$ 为初始区间族不存在互异代表元系的 $n$ 的整数分拆个数，令 $b(n)$ 为 $n$ 的非超对角反序分拆个数。Gus Wiseman 猜想，对每个 $n\\ge 0$ 都有 $a(n)=b(n)$。",
+      "title": "Wiseman 的 OEIS A387118 整数分拆计数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-220645-6BC2-wiseman-a387118",
+  "review_scope": {
+    "boundary_cases": "The source offset includes 0. At n = 0 both negative counts vanish because the empty partition admits the empty selection and satisfies the diagonal inequality.",
+    "correspondence": {
+      "conclusion": "The number of partitions without distinct representatives equals the number of weakly increasing partitions with a part below its one-based index.",
+      "correspondence": "The frozen English and Chinese statements give the same domain, sorting conventions and two negative predicates. The formal domain is Nat.Partition n. The two filters count each multiset once.",
+      "definitions": "An initial interval is the set of positive integers up to its part. A system chooses one member per occurrence, with distinct choices. An increasing partition is superdiagonal if its jth part is at least j.",
+      "hypotheses": "n is any nonnegative integer and every partition has positive integer parts totaling n.",
+      "reviewer": "site-review-2lb8YJGI2HZECVrm4-muUxldHzotAbz7f-uTT1zT2gQ",
+      "scope": "A238873 is the positive-count equivalent by taking complements within the same finite partition set. A388711 and A388712 count within a fixed number of parts. A388713 counts within a fixed largest part. A387112 is stated for prime-index multisets. A388724 uses a strict inequality and concerns column sums.",
+      "source_statement": "OEIS A387118 revision 18, %N and the last %C comment, attributed to Gus Wiseman on 4 October 2025. Revision 11 records the original insertion."
+    },
+    "dependencies": "The target imports Mathlib.Combinatorics.Enumerative.Partition.Basic. The proof directly uses WisemanA387118.result at the fixed TrureTuring commit. Both that result and the adapter depend only on propext, Classical.choice and Quot.sound.",
+    "domains": "n in ℕ, partitions as positive natural multisets totaling n, part occurrences indexed by the corresponding finite list and representatives in ℕ constrained to positive initial intervals.",
+    "nonvacuity": "The starting partition universe is finite and inhabited for every n. At n = 2 the partition (1,1) is counted on both sides.",
+    "preparer": "site-publication-7c8d2b80386ce5096f3cd6b6caf6d5005f0c14fd",
+    "reviewer": "site-review-2lb8YJGI2HZECVrm4-muUxldHzotAbz7f-uTT1zT2gQ",
+    "source_sha256": "1ca8b33f26ea3ec79d09f58cefe3ed594fe8184f8038d1223c7179e4bb2ec3da",
+    "target_digest": "2fc8c9843b834b76cc880d83d6fd0559a27006d4fcb55426c3af91ce9ea03c85"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gus Wiseman"
+    ],
+    "locator": "OEIS A387118, revision 18 (November 26, 2026), last %C comment, “Conjecture: Also the number of non-superdiagonal reversed integer partitions of n.” The %N field names the first count and %O starts at 0.",
+    "path": "README.md",
+    "prior_credit": "Gus Wiseman proposed the total count identity in OEIS A387118. On August 31, 2026, Clément Garrot proved the underlying distinct-representative criterion in OEIS A387112 and explicitly applied it to A387118. TrureTuring supplies the complete Lean proof for every natural n in D5.S1.Words.Compositions.WisemanA387118.result.",
+    "revision": "7c8d2b80386ce5096f3cd6b6caf6d5005f0c14fd",
+    "sha256": "1ca8b33f26ea3ec79d09f58cefe3ed594fe8184f8038d1223c7179e4bb2ec3da"
+  },
+  "source_digest": "1ca8b33f26ea3ec79d09f58cefe3ed594fe8184f8038d1223c7179e4bb2ec3da",
+  "sources": {
+    "README.md": {
+      "sha256": "1ca8b33f26ea3ec79d09f58cefe3ed594fe8184f8038d1223c7179e4bb2ec3da"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.Enumerative.Partition.Basic\n\n/-- The intervals indexed by the parts have distinct positive representatives. -/\ndef WisemanA387118.ChoosableInitial (parts : List ℕ) : Prop :=\n  ∃ f : Fin parts.length → ℕ,\n    Function.Injective f ∧ ∀ i, 1 ≤ f i ∧ f i ≤ parts.get i\n\n/-- In a reversed partition, each part is at least its one-based index. -/\ndef WisemanA387118.Superdiagonal (parts : List ℕ) : Prop :=\n  ∀ i : Fin parts.length, (i : ℕ) + 1 ≤ parts.get i\n\nopen scoped Classical in\n/-- A387118 counts the partitions whose initial intervals have no such representatives. -/\nnoncomputable def WisemanA387118.withoutChoosableInitial (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Nat.Partition n)).filter\n    (fun p => ¬ WisemanA387118.ChoosableInitial (p.parts.sort (· ≥ ·)))).card\n\nopen scoped Classical in\n/-- The number of reversed partitions that fail the superdiagonal condition. -/\nnoncomputable def WisemanA387118.nonSuperdiagonal (n : ℕ) : ℕ :=\n  ((Finset.univ : Finset (Nat.Partition n)).filter\n    (fun p => ¬ WisemanA387118.Superdiagonal (p.parts.sort (· ≤ ·)))).card\n\n/-- Wiseman's count identity in the comments of OEIS A387118. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, WisemanA387118.withoutChoosableInitial n = WisemanA387118.nonSuperdiagonal n\n",
+    "state": "preparing",
+    "target_digest": "2fc8c9843b834b76cc880d83d6fd0559a27006d4fcb55426c3af91ce9ea03c85"
+  },
+  "target_id": "proposition"
+}
