@@ -9,5 +9,33 @@
   "harness_revision": "37a30f9844354f84a03ea53e59afca8da5f730cf",
   "repository": "lean4human/L4H-20261208-220645-6BC2-wiseman-a387118",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n\\ge 0$, let $a(n)$ be the number of partitions of $n$ whose initial intervals admit no system of distinct representatives. Let $b(n)$ be the number of non-superdiagonal reversed partitions of $n$. Gus Wiseman conjectured that $a(n)=b(n)$ for every $n\\ge 0$.",
+          "title": "Wiseman’s partition-count conjecture in OEIS A387118",
+          "value": "The identity computes the count for a distinct-representative condition using only the ordered sizes of the parts. The criterion compares each increasingly sorted part with its position."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge 0$，令 $a(n)$ 为初始区间族不存在互异代表元系的 $n$ 的整数分拆个数，令 $b(n)$ 为 $n$ 的非超对角反序分拆个数。Gus Wiseman 猜想，对每个 $n\\ge 0$ 都有 $a(n)=b(n)$。",
+          "title": "Wiseman 的 OEIS A387118 整数分拆计数猜想",
+          "value": "这个恒等式把互异代表元系的计数化为仅依赖部件大小及排序的计数。判据逐一比较升序排列后的部件与其位置。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Gus Wiseman"
+        ],
+        "locator": "OEIS A387118, revision 18 (November 26, 2026), last %C comment, “Conjecture: Also the number of non-superdiagonal reversed integer partitions of n.” The %N field names the first count and %O starts at 0.",
+        "path": "README.md",
+        "prior_credit": "Gus Wiseman proposed the total count identity in OEIS A387118. On August 31, 2026, Clément Garrot proved the underlying distinct-representative criterion in OEIS A387112 and explicitly applied it to A387118. TrureTuring supplies the complete Lean proof for every natural n in D5.S1.Words.Compositions.WisemanA387118.result.",
+        "revision": "7c8d2b80386ce5096f3cd6b6caf6d5005f0c14fd",
+        "sha256": "1ca8b33f26ea3ec79d09f58cefe3ed594fe8184f8038d1223c7179e4bb2ec3da"
+      },
+      "state": "preparing",
+      "target_digest": "2fc8c9843b834b76cc880d83d6fd0559a27006d4fcb55426c3af91ce9ea03c85"
+    }
+  }
 }
